@@ -122,7 +122,7 @@ export default function injectCSSPlugin({ ignoreCSSEntries, stylesPlaceholder }:
 
   const stylesPlaceholderQuoted = JSON.stringify(stylesPlaceholder);
 
-  const ignoreCSSEntriesSet = new Set<string>(ignoreCSSEntries);
+  const ignoreCSSEntriesSet = new Set(ignoreCSSEntries?.map(entry => path.normalize(entry)));
 
   return {
     name: `inject-css-plugin(${stylesPlaceholder})`,

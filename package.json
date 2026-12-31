@@ -226,7 +226,8 @@
   "overrides": {
     "adaptivecards": {
       "swiper": "12.1.2"
-    }
+    },
+    "shell-quote": "1.12.0"
   },
   "devDependencies": {
     "@babel/plugin-transform-runtime": "^7.28.5",
@@ -278,7 +279,7 @@
     "selenium-webdriver": "^4.39.0",
     "serve": "^14.2.5",
     "serve-handler": "^6.1.6",
-    "simple-git": "^3.30.0",
+    "simple-git": "^4.3.0",
     "strip-ansi": "^6.0.1",
     "tsup": "^8.5.1",
     "typescript": "^5.9.3",

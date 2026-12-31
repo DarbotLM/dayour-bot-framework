@@ -1,4 +1,4 @@
-import { relative, resolve } from 'path';
+import { relative, resolve, sep } from 'path';
 import { readPackageUp } from 'read-package-up';
 import { readPackage } from 'read-pkg';
 
@@ -53,8 +53,10 @@ for (const packageName of dependingLocalPackages) {
 //   `inotifywait ${['close_write', 'create', 'delete', 'modify', 'move'].map(event => `--event ${event}`).join(' ')} --monitor --recursive ${watchPaths.map(path => `"${path}"`).join(' ')} | while read changed; do $(which npm) run build:run; done`
 // );
 
+// The generated command runs under Bash, including on Windows.
+const shellPath = path => relative(cwd, path).split(sep).join('/');
 console.log(
-  `${relative(cwd, resolve(root, './scripts/npm/notify-build.sh'))} ${Array.from(watchPaths)
-    .map(path => `"${relative(cwd, path)}"`)
+  `${shellPath(resolve(root, './scripts/npm/notify-build.sh'))} ${Array.from(watchPaths)
+    .map(path => `"${shellPath(path)}"`)
     .join(' ')}`
 );
